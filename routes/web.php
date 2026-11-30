@@ -31,6 +31,8 @@ Route::middleware('track')->controller(SiteController::class)->name('site.')->gr
     Route::get('/about', 'about')->name('about');
     Route::get('/services', 'services')->name('services');
     Route::get('/services/{slug}', 'service')->name('service');
+    Route::get('/articles', 'articles')->name('articles');
+    Route::get('/articles/{slug}', 'article')->name('article');
     Route::get('/documents', 'documents')->name('documents');
     Route::get('/contact', 'contact')->name('contact');
 });

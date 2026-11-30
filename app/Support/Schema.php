@@ -71,7 +71,58 @@ class Schema
             ];
         }
 
+        if (! empty($seo['articles'])) {
+            $graph[] = [
+                '@type' => 'ItemList',
+                '@id' => $canonical . '#articles',
+                'name' => $seo['title'],
+                'itemListElement' => collect($seo['articles'])->values()->map(fn ($a, $i) => [
+                    '@type' => 'ListItem',
+                    'position' => $i + 1,
+                    'name' => $a['title'],
+                    'url' => $base . '/articles/' . $a['slug'],
+                ])->all(),
+            ];
+        }
+
+        if (! empty($seo['article'])) {
+            $graph = array_merge($graph, self::article($seo['article'], $canonical, $base, $pageImage));
+        }
+
         return ['@context' => self::CONTEXT, '@graph' => $graph];
+    }
+
+    protected static function article(array $a, string $canonical, string $base, string $pageImage): array
+    {
+        $nodes = [[
+            '@type' => 'BlogPosting',
+            '@id' => $canonical . '#article',
+            'headline' => $a['title'],
+            'description' => $a['description'],
+            'keywords' => $a['keyword'] ?? null,
+            'image' => $pageImage,
+            'datePublished' => $a['published'],
+            'dateModified' => $a['updated'] ?? $a['published'],
+            'inLanguage' => 'ar-SA',
+            'mainEntityOfPage' => ['@id' => $canonical . '#webpage'],
+            'author' => ['@id' => $base . '/#business'],
+            'publisher' => ['@id' => $base . '/#business'],
+            'articleSection' => collect($a['sections'])->pluck('h')->all(),
+        ]];
+
+        if (! empty($a['faq'])) {
+            $nodes[] = [
+                '@type' => 'FAQPage',
+                '@id' => $canonical . '#faq',
+                'mainEntity' => collect($a['faq'])->map(fn ($f) => [
+                    '@type' => 'Question',
+                    'name' => $f[0],
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]],
+                ])->all(),
+            ];
+        }
+
+        return array_map(fn ($n) => array_filter($n, fn ($v) => $v !== null && $v !== ''), $nodes);
     }
 
     protected static function business(string $base, string $siteName, string $brand, string $pageImage, $branches, $services): array

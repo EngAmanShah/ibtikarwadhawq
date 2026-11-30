@@ -89,6 +89,7 @@
             @endforeach
           </div></div>
         </div>
+        <a class="{{ $isActive('articles') ? 'active' : '' }}" href="{{ url('/articles') }}">المقالات</a>
         <a class="{{ $isActive('documents') ? 'active' : '' }}" href="{{ url('/documents') }}">الوثائق الرسمية</a>
         <a class="{{ $isActive('contact') ? 'active' : '' }}" href="{{ url('/contact') }}">تواصل معنا</a>
       </nav>
@@ -118,6 +119,7 @@
         <a class="mobile-service-link" href="{{ url('/services/' . $s->slug) }}"><span class="service-menu-icon"><i class="{{ fa($s->icon) }}"></i></span><span><strong>{{ $s->title }}</strong><small>{{ $s->subtitle }}</small></span></a>
       @endforeach
     </div>
+    <a href="{{ url('/articles') }}">المقالات</a>
     <a href="{{ url('/documents') }}">الوثائق الرسمية</a>
     <a href="{{ url('/contact') }}">تواصل معنا</a>
   </nav>
@@ -144,6 +146,7 @@
       <h3>روابط سريعة</h3>
       <a href="{{ url('/about') }}">عن {{ setting('brand_name') }}</a>
       <a href="{{ url('/services') }}">نطاق الأعمال</a>
+      <a href="{{ url('/articles') }}">المقالات والنصائح</a>
       <a href="{{ url('/documents') }}">الوثائق الرسمية</a>
       <a href="{{ url('/contact') }}">تواصل معنا</a>
     </div>

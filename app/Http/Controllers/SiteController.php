@@ -8,6 +8,7 @@ use App\Models\Document;
 use App\Models\Lead;
 use App\Models\Service;
 use App\Models\Slide;
+use App\Support\Articles;
 use Illuminate\Http\Request;
 
 class SiteController extends Controller
@@ -19,6 +20,7 @@ class SiteController extends Controller
             'services' => Service::active()->ordered()->get(),
             'slides' => Slide::active()->ordered()->get(),
             'clients' => Client::active()->ordered()->get(),
+            'articles' => Articles::all()->take(3),
         ]);
     }
 
@@ -62,6 +64,49 @@ class SiteController extends Controller
                 'service' => $service,
                 'type' => 'ItemPage',
                 'updated' => $service->updated_at?->toAtomString(),
+            ],
+        ]);
+    }
+
+    public function articles()
+    {
+        $articles = Articles::all();
+
+        return view('site.articles', [
+            'seo' => [
+                'title' => 'مقالات ونصائح التشطيب والتصميم الداخلي | ' . setting('brand_name'),
+                'description' => 'مقالات ونصائح عملية عن التصميم الداخلي العملي والجميل، مراحل التشطيب، الدهانات، الجبس بورد، الأرضيات وتنسيق الحدائق في الجبيل والأحساء.',
+                'image' => setting('og_image'),
+                'path' => '/articles',
+                'crumbs' => [['المقالات', '/articles']],
+                'type' => 'CollectionPage',
+                'articles' => $articles,
+            ],
+            'articles' => $articles,
+        ]);
+    }
+
+    public function article(string $slug)
+    {
+        $article = Articles::find($slug);
+        abort_if(! $article, 404);
+
+        $path = '/articles/' . $article['slug'];
+
+        return view('site.article', [
+            'article' => $article,
+            'related' => Articles::related($article),
+            'service' => ! empty($article['service']) ? Service::active()->where('slug', $article['service'])->first() : null,
+            'seo' => [
+                'title' => $article['meta_title'] ?? $article['title'],
+                'description' => $article['description'],
+                'image' => $article['image'],
+                'path' => $path,
+                'crumbs' => [['المقالات', '/articles'], [$article['title'], $path]],
+                'type' => 'WebPage',
+                'og_type' => 'article',
+                'updated' => $article['updated'] ?? $article['published'],
+                'article' => $article,
             ],
         ]);
     }
@@ -112,6 +157,7 @@ class SiteController extends Controller
             ['/', '1.0', 'site/home.blade.php'],
             ['/about', '0.8', 'site/about.blade.php'],
             ['/services', '0.9', 'site/services.blade.php'],
+            ['/articles', '0.8', '../content/articles.php'],
             ['/documents', '0.7', 'site/documents.blade.php'],
             ['/contact', '0.8', 'site/contact.blade.php'],
         ];
@@ -134,6 +180,16 @@ class SiteController extends Controller
                 'priority' => '0.8',
                 'image' => absolute_media($service->hero_image ?: $service->card_image),
                 'title' => $service->title,
+            ];
+        }
+
+        foreach (Articles::all() as $article) {
+            $urls[] = [
+                'loc' => $base . '/articles/' . $article['slug'],
+                'lastmod' => $article['updated'] ?? $article['published'],
+                'priority' => '0.7',
+                'image' => absolute_media($article['image']),
+                'title' => $article['title'],
             ];
         }
 
@@ -179,6 +235,11 @@ class SiteController extends Controller
 
         foreach (Service::active()->ordered()->get() as $service) {
             $lines[] = '- [' . $service->title . '](' . $base . '/services/' . $service->slug . '): ' . trim((string) ($service->excerpt ?: $service->subtitle));
+        }
+
+        $lines = array_merge($lines, ['', '## المقالات', '']);
+        foreach (Articles::all() as $article) {
+            $lines[] = '- [' . $article['title'] . '](' . $base . '/articles/' . $article['slug'] . '): ' . $article['description'];
         }
 
         $lines = array_merge($lines, [

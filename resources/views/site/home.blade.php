@@ -134,6 +134,28 @@
 </section>
 @endif
 
+@if(! empty($articles) && $articles->count())
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-reveal="">
+      <div>
+        <div class="section-label"><i class="fa-solid fa-newspaper" style="margin-left:6px"></i> المقالات والنصائح</div>
+        <h2 class="section-title">نصائح عملية في التصميم الداخلي والتشطيب</h2>
+        <p class="section-desc">دليلك لتصميم داخلي عملي وجميل، واختيار الخامات والدهانات والأرضيات المناسبة لأجواء المنطقة الشرقية.</p>
+      </div>
+    </div>
+    <div class="article-grid">
+      @foreach($articles as $a)
+        @include('site.partials.article-card', ['a' => $a])
+      @endforeach
+    </div>
+    <div class="section-actions" style="justify-content:center;margin-top:28px">
+      <a class="btn btn-primary" href="{{ url('/articles') }}"><i class="fa-solid fa-newspaper" style="margin-left:6px"></i> كل المقالات</a>
+    </div>
+  </div>
+</section>
+@endif
+
 @if(\App\Models\Setting::enabled('home_show_docs'))
 <section class="section soft">
   <div class="container docs-row" data-reveal="">
