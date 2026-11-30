@@ -5021,3 +5021,13 @@ button,
   .article-body { font-size: 0.98rem; }
   .article-body h2 { font-size: 1.2rem; }
 }
+
+/* القائمة العلوية: سطر واحد لكل رابط بعد إضافة «المقالات» */
+.desktop-nav > a,
+.nav-dropdown > a { white-space: nowrap; }
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .desktop-nav { gap: 2px; }
+  .desktop-nav > a,
+  .nav-dropdown > a { padding: 9px 7px; font-size: 0.8rem; }
+}
+.article-toc ol { list-style: none; padding-right: 0; }
