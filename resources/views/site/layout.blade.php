@@ -153,6 +153,8 @@
       <h3 style="margin-top:18px">نخدم</h3>
       <a href="{{ url('/locations/hofuf') }}">ديكور الهفوف</a>
       <a href="{{ url('/locations/jubail') }}">ديكور الجبيل</a>
+      <a href="{{ url('/locations/mubarraz') }}">ديكور المبرز</a>
+      <a href="{{ url('/locations/dammam') }}">ديكور الدمام</a>
     </div>
     <div class="footer-col">
       <h3>الخدمات</h3>

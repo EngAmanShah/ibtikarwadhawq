@@ -127,6 +127,22 @@ class Schema
             ];
         }
 
+        if (! empty($a['steps'])) {
+            $nodes[] = [
+                '@type' => 'HowTo',
+                '@id' => $canonical . '#howto',
+                'name' => $a['title'],
+                'description' => $a['description'],
+                'inLanguage' => 'ar-SA',
+                'step' => collect($a['steps'])->values()->map(fn ($s, $i) => [
+                    '@type' => 'HowToStep',
+                    'position' => $i + 1,
+                    'name' => $s['name'],
+                    'text' => $s['text'],
+                ])->all(),
+            ];
+        }
+
         return array_map(fn ($n) => array_filter($n, fn ($v) => $v !== null && $v !== ''), $nodes);
     }
 
