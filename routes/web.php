@@ -35,6 +35,7 @@ Route::middleware('track')->controller(SiteController::class)->name('site.')->gr
     Route::get('/articles/{slug}', 'article')->name('article');
     Route::get('/documents', 'documents')->name('documents');
     Route::get('/contact', 'contact')->name('contact');
+    Route::get('/locations/{slug}', 'location')->name('location');
 });
 Route::post('/contact', [SiteController::class, 'storeLead'])->middleware('throttle:6,1')->name('site.lead');
 Route::get('/sitemap.xml', [SiteController::class, 'sitemap'])->name('site.sitemap');

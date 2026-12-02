@@ -29,12 +29,17 @@ class Schema
         $graph = [
             self::business($base, $siteName, $brand, $pageImage, $branches, $services),
             [
-                '@type' => 'WebSite',
-                '@id' => $base . '/#website',
-                'url' => $base . '/',
-                'name' => $siteName,
+                '@type'    => 'WebSite',
+                '@id'      => $base . '/#website',
+                'url'      => $base . '/',
+                'name'     => $siteName,
                 'inLanguage' => 'ar-SA',
                 'publisher' => ['@id' => $base . '/#business'],
+                'potentialAction' => [
+                    '@type'       => 'SearchAction',
+                    'target'      => ['@type' => 'EntryPoint', 'urlTemplate' => $base . '/articles?q={search_term_string}'],
+                    'query-input' => 'required name=search_term_string',
+                ],
             ],
             self::webPage($canonical, $seo, $pageImage, $base),
         ];
@@ -147,8 +152,15 @@ class Schema
             if ($url !== '') $socials[] = $url;
         }
 
+        $lat = trim((string) setting('seo_lat'));
+        $lng = trim((string) setting('seo_lng'));
+        $mapUrl = trim((string) setting('seo_map_url'));
+        $openingHours = trim((string) setting('seo_opening_hours'));
+        $priceRange = trim((string) setting('seo_price_range'));
+        $foundingYear = trim((string) setting('seo_founding_year'));
+
         $node = [
-            '@type' => ['GeneralContractor', 'HomeAndConstructionBusiness'],
+            '@type' => ['GeneralContractor', 'HomeAndConstructionBusiness', 'InteriorDesigner', 'FurnitureStore'],
             '@id' => $base . '/#business',
             'name' => $siteName,
             'alternateName' => $brand,
@@ -165,19 +177,34 @@ class Schema
                 'postalCode' => setting('seo_postal'),
                 'addressCountry' => 'SA',
             ]),
-            'areaServed' => array_map(fn ($city) => ['@type' => 'City', 'name' => $city], $areas),
-            'sameAs' => $socials,
-            'contactPoint' => $branches->map(fn ($b) => array_filter([
-                '@type' => 'ContactPoint',
-                'name' => $b->title,
-                'telephone' => $b->phone_link,
-                'contactType' => 'customer service',
-                'areaServed' => 'SA',
+            'geo' => ($lat && $lng) ? [
+                '@type' => 'GeoCoordinates',
+                'latitude'  => (float) $lat,
+                'longitude' => (float) $lng,
+            ] : null,
+            'hasMap'          => $mapUrl ?: null,
+            'openingHours'    => $openingHours ?: null,
+            'priceRange'      => $priceRange ?: null,
+            'foundingDate'    => $foundingYear ?: null,
+            'areaServed'      => array_map(fn ($city) => ['@type' => 'City', 'name' => $city], $areas),
+            'sameAs'          => $socials,
+            'contactPoint'    => $branches->map(fn ($b) => array_filter([
+                '@type'             => 'ContactPoint',
+                'name'              => $b->title,
+                'telephone'         => $b->phone_link,
+                'contactType'       => 'customer service',
+                'areaServed'        => 'SA',
                 'availableLanguage' => 'Arabic',
             ]))->values()->all(),
-            'knowsLanguage' => ['ar', 'en'],
+            'knowsLanguage'      => ['ar', 'en'],
             'currenciesAccepted' => 'SAR',
-            'slogan' => setting('brand_suffix') ?: null,
+            'slogan'             => setting('brand_suffix') ?: null,
+            'potentialAction'    => [
+                '@type'  => 'ReserveAction',
+                'target' => $base . '/contact',
+                'name'   => 'احجز معاينة مجانية',
+                'object' => ['@type' => 'Service', 'name' => 'استشارة ومعاينة ميدانية'],
+            ],
         ];
 
         if ($services->isNotEmpty()) {

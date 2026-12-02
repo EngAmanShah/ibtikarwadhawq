@@ -43,6 +43,7 @@
 <meta content="{{ $seo['description'] }}" name="twitter:description" />
 <meta content="{{ $ogImage }}" name="twitter:image" />
 <meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="robots" />
+@if(!empty($seo['keyword']))<meta content="{{ $seo['keyword'] }}" name="keywords" />@endif
 @if(setting('google_verification'))<meta content="{{ setting('google_verification') }}" name="google-site-verification" />@endif
 <link href="{{ media(setting('favicon')) }}" rel="icon" />
 <link href="{{ media(setting('favicon')) }}" rel="apple-touch-icon" />
@@ -149,6 +150,9 @@
       <a href="{{ url('/articles') }}">المقالات والنصائح</a>
       <a href="{{ url('/documents') }}">الوثائق الرسمية</a>
       <a href="{{ url('/contact') }}">تواصل معنا</a>
+      <h3 style="margin-top:18px">نخدم</h3>
+      <a href="{{ url('/locations/hofuf') }}">ديكور الهفوف</a>
+      <a href="{{ url('/locations/jubail') }}">ديكور الجبيل</a>
     </div>
     <div class="footer-col">
       <h3>الخدمات</h3>
