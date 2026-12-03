@@ -2,10 +2,10 @@
 
 @php
   $cityArticles = [
-    'hofuf'    => ['decoration-hofuf-ahsa', 'gypsum-board-hofuf', 'furniture-factory-ahsa', 'finishing-price-ahsa'],
-    'jubail'   => ['decoration-company-jubail', 'kitchen-jubail', 'gypsum-jubail', 'villa-finishing-jubail'],
-    'mubarraz' => ['kitchen-ahsa', 'wardrobes-ahsa', 'interior-design-ahsa', 'decor-company-ahsa'],
-    'dammam'   => ['painting-ahsa', 'landscaping-ahsa', 'interior-design-ahsa', 'home-finishing-steps'],
+    'hofuf'    => ['decoration-hofuf-ahsa', 'gypsum-board-hofuf', 'kitchen-design-ahsa', 'wallpaper-ahsa'],
+    'jubail'   => ['decoration-company-jubail', 'gypsum-jubail', 'bedroom-decoration-jubail', 'finishing-contractor-jubail'],
+    'mubarraz' => ['kitchen-ahsa', 'wardrobes-ahsa', 'bedroom-decoration-ahsa', 'wallpaper-ahsa'],
+    'dammam'   => ['painting-ahsa', 'landscaping-ahsa', 'ceramics-jubail', 'home-finishing-steps'],
   ];
   $relatedSlugs = $cityArticles[$slug] ?? [];
   $relatedArticles = \App\Support\Articles::all()->filter(fn($a) => in_array($a['slug'], $relatedSlugs))->values();
