@@ -3,7 +3,7 @@
 @php
   $cityArticles = [
     'hofuf'    => ['decoration-hofuf-ahsa', 'gypsum-board-hofuf', 'furniture-factory-ahsa', 'finishing-price-ahsa'],
-    'jubail'   => ['woodworks-jubail', 'custom-furniture-jubail', 'wardrobes-jubail', 'home-finishing-steps'],
+    'jubail'   => ['decoration-company-jubail', 'kitchen-jubail', 'gypsum-jubail', 'villa-finishing-jubail'],
     'mubarraz' => ['kitchen-ahsa', 'wardrobes-ahsa', 'interior-design-ahsa', 'decor-company-ahsa'],
     'dammam'   => ['painting-ahsa', 'landscaping-ahsa', 'interior-design-ahsa', 'home-finishing-steps'],
   ];
