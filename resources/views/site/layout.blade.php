@@ -175,7 +175,7 @@
   </div>
   <div class="footer-bottom">
     <span>© {{ date('Y') }} {{ setting('copyright_text') }}</span>
-    <span>تصميم وبرمجة الموقع | <a href="https://vectoorize.com/" target="_blank" rel="noopener">فيكتورايز</a></span>
+    <span>تصميم وبرمجة الموقع | <a href="https://brandraize.com/" target="_blank" rel="noopener">براندرايز </a></span>
   </div>
 </footer>
 
